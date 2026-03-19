@@ -7,6 +7,8 @@
 #include <optional>
 #include <vector>
 #include <CLI/CLI.hpp>
+#include <SDL3/SDL.h>
+#include <SDL3/SDL_main.h>
 #include <SDL3/SDL_messagebox.h>
 
 #include <core/emulator_state.h>
