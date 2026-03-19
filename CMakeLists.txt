@@ -1101,21 +1101,39 @@ set(EMULATOR src/emulator.cpp
              src/sdl_window.cpp
 )
 
-add_executable(shadps4
-    ${AUDIO_CORE}
-    ${IMGUI}
-    ${INPUT}
-    ${COMMON}
-    ${CORE}
-    ${SHADER_RECOMPILER}
-    ${VIDEO_CORE}
-    ${EMULATOR}
-    src/main.cpp
-    src/emulator.cpp
-    src/emulator.h
-    src/sdl_window.h
-    src/sdl_window.cpp
-)
+if (ANDROID)
+    add_library(shadps4 SHARED
+        ${AUDIO_CORE}
+        ${IMGUI}
+        ${INPUT}
+        ${COMMON}
+        ${CORE}
+        ${SHADER_RECOMPILER}
+        ${VIDEO_CORE}
+        ${EMULATOR}
+        src/main.cpp
+        src/emulator.cpp
+        src/emulator.h
+        src/sdl_window.h
+        src/sdl_window.cpp
+    )
+else()
+    add_executable(shadps4
+        ${AUDIO_CORE}
+        ${IMGUI}
+        ${INPUT}
+        ${COMMON}
+        ${CORE}
+        ${SHADER_RECOMPILER}
+        ${VIDEO_CORE}
+        ${EMULATOR}
+        src/main.cpp
+        src/emulator.cpp
+        src/emulator.h
+        src/sdl_window.h
+        src/sdl_window.cpp
+    )
+endif()
 
 create_target_directory_groups(shadps4)
 
@@ -1254,3 +1272,7 @@ endif()
 
 # Install rules
 install(TARGETS shadps4 BUNDLE DESTINATION .)
+
+if(ANDROID)
+    target_link_libraries(shadps4 PRIVATE log android EGL GLESv1_CM GLESv2 OpenSLES)
+endif()
